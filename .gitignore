@@ -1,0 +1,13 @@
+.env*
+*.db*
+.coverage*
+coverage.*
+htmlcov/
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.log
+.DS_Store
