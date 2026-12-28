@@ -1,12 +1,16 @@
 # Faro · Operaciones de comercio electrónico
 
-**Mario Fuentes** · [English](../README.md) · [Recorrido visual](https://thekhadajhin.github.io/faro-ecommerce-platform/) · [Arquitectura y pruebas](ENGINEERING.md)
+**Mario Fuentes** · [English](../README.md) · [**Probar Faro**](https://thekhadajhin.github.io/faro-ecommerce-platform/) · [Recorrido visual](https://thekhadajhin.github.io/faro-ecommerce-platform/tour.html) · [Arquitectura y pruebas](ENGINEERING.md)
 
 Una persona compra dos auriculares. Antes de que pague, el equipo de catálogo cambia la lista de precios. ¿Cuánto se debería cobrar? Faro guarda el precio acordado al crear el pedido, reserva las unidades y registra el ingreso el día en que se confirma el pago.
 
 ![Resumen de ventas con datos ficticios en pesos argentinos](resumen.png)
 
-## Cómo probarlo
+## Probar sin instalar
+
+[Abrí la demo](https://thekhadajhin.github.io/faro-ecommerce-platform/) y elegí **Probar tienda** o **Catálogo → Importar Excel / CSV → Usar ejemplo de 500**. Las planillas se procesan en tu navegador y los roles se simulan. Los cambios se guardan en la pestaña mientras haya almacenamiento disponible y se reinician al recargar en otro día.
+
+## Cómo ejecutar la versión completa
 
 Con Docker y Docker Compose v2, abrí una terminal en la carpeta del proyecto y ejecutá `docker compose up --build`. La primera vez se descargan las dependencias. Entrá a [la aplicación](http://127.0.0.1:8000) o a [Swagger](http://127.0.0.1:8000/docs). Para detenerla ejecutá `docker compose down`. El volumen local conserva la base.
 
@@ -31,10 +35,10 @@ python -m uvicorn api.main:app
 
 ## Qué se puede comprobar
 
-El administrador gestiona productos, importaciones y reinicios. El operador revisa ventas, exporta el catálogo y gestiona pedidos. El cliente ve la tienda y los pedidos nuevos de su sesión. La API verifica los permisos. El selector de roles es libre por defecto para facilitar la evaluación.
+El administrador gestiona productos, importaciones y reinicios. El operador revisa ventas, exporta el catálogo y gestiona pedidos. El cliente ve la tienda y los pedidos nuevos de su sesión. En la versión completa, la API verifica los permisos. El selector de roles es libre por defecto para facilitar la evaluación.
 
-Las sesiones duran 24 horas. Al recargar se mantienen las operaciones confirmadas. El carrito abierto vive en la pestaña. El reinicio recupera los nueve productos y 221 pedidos ficticios, y limpia el historial de la sesión.
+Las sesiones del servidor duran 24 horas. Al recargar se mantienen las operaciones confirmadas. El carrito abierto vive en la pestaña. El reinicio recupera los nueve productos y 221 pedidos ficticios, y limpia el historial de la sesión.
 
 Esta recreación independiente se desarrolló con asistencia de IA a partir de mi experiencia en catálogos, compras, permisos, notificaciones y reportes. Los precios y resultados son ilustrativos. Los cobros, envíos y avisos son simulados. Los gráficos se calculan en React y SVG. Usá únicamente datos ficticios.
 
-El sitio estático de la carpeta `docs` muestra el recorrido. La aplicación completa necesita un servidor con Python y una base de datos. Consultá [las instrucciones técnicas](ENGINEERING.md) antes de alojarla.
+La carpeta `docs` incluye la demo interactiva y el recorrido en imágenes. La aplicación completa necesita un servidor con Python y una base de datos. Consultá [las instrucciones técnicas](ENGINEERING.md) antes de alojarla.

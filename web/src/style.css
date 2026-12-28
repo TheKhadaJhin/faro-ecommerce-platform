@@ -647,3 +647,60 @@ body:has(dialog[open]) {
     display: none;
   }
 }
+.tourbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #e5f3ec;
+  border: 1px solid #cfe6da;
+  padding: 13px 17px;
+  margin-bottom: 22px;
+  border-radius: 15px;
+  color: #28544c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tourbar span {
+  flex: 1 1 320px;
+}
+.tourbar b {
+  display: block;
+  color: #103632;
+  font-size: 14px;
+}
+.tourbar div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tourbar a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tourbar button {
+  background: #103632;
+  color: white;
+  border: 0;
+}
+.tourbar button:hover {
+  background: #126455;
+}
+@media (max-width: 480px) {
+  .tourbar {
+    padding: 12px;
+  }
+  .tourbar div {
+    gap: 10px;
+  }
+  .tourbar button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .tourbar button svg {
+    display: none;
+  }
+}

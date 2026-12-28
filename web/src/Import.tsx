@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Download, FileSpreadsheet } from "lucide-react";
 import { api, Change, Diff, t, tr } from "./shared";
+const sample =
+  import.meta.env.MODE === "pages" ? "./faro-500.xlsx" : "/api/export/sample";
 export function Importer({
   submit,
   busy,
@@ -63,7 +65,7 @@ export function Importer({
       </p>
       <fieldset disabled={busy || waiting}>
         <div className="actions">
-          <a className="btn" href="/api/export/sample">
+          <a className="btn" href={sample} download="faro-500.xlsx">
             <Download />
             {t("Plantilla XLSX", "XLSX template")}
           </a>
@@ -72,7 +74,7 @@ export function Importer({
               setWaiting(true);
               clear();
               try {
-                const r = await fetch("/api/export/sample");
+                const r = await fetch(sample);
                 if (!r.ok) throw Error();
                 setFile(new File([await r.blob()], "faro-500.xlsx"));
                 setText("");

@@ -240,6 +240,8 @@ export async function api(
   version = 0,
   data?: unknown,
 ) {
+  if (import.meta.env.MODE === "pages")
+    return (await import("./pages")).local(path, method, version, data);
   const file = data instanceof FormData;
   const res = await fetch("/api/" + path, {
     method,

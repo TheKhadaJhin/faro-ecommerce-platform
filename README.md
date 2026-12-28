@@ -1,10 +1,14 @@
 # Faro · Retail operations
 
-**Mario Fuentes** · [Español](docs/ES.md) · [Visual tour](https://thekhadajhin.github.io/faro-ecommerce-platform/) · [Architecture & tests](docs/ENGINEERING.md) · [GitHub](https://github.com/TheKhadaJhin)
+**Mario Fuentes** · [Español](docs/ES.md) · [**Try Faro**](https://thekhadajhin.github.io/faro-ecommerce-platform/) · [Visual tour](https://thekhadajhin.github.io/faro-ecommerce-platform/tour.html) · [Architecture & tests](docs/ENGINEERING.md) · [GitHub](https://github.com/TheKhadaJhin)
 
 What happens when a spreadsheet changes a product price after a customer has placed an order? Faro keeps the original price on the order, validates all rows before applying a batch and shows which products changed. Try it with a [500-row workbook](examples/faro-500.xlsx) or a [duplicate SKU](examples/duplicate.csv).
 
 ![Faro sales overview with fictional revenue in ARS, daily collections and category breakdown](docs/overview.png)
+
+## Try it in your browser
+
+Open the **[interactive demo](https://thekhadajhin.github.io/faro-ecommerce-platform/)**. Choose EN to switch to English, then try the store or validate the 500-row sample in Catalog. No signup required. The demo processes spreadsheets and simulates roles in your tab. Use fictional data only. The full version below runs FastAPI and PostgreSQL with server-side validation and permissions.
 
 ## Run the app locally
 

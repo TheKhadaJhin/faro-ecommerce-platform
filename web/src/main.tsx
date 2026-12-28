@@ -48,6 +48,7 @@ import {
 import { Reports } from "./Reports";
 import { Importer } from "./Import";
 
+const pagesMode = import.meta.env.MODE === "pages";
 const roles = ["admin", "operator", "customer"];
 const defaults: Choice = {
   delivery: "pickup",
@@ -381,6 +382,30 @@ function App() {
             <span className="live" />{" "}
             {t("Demo · Sin cobros reales", "Demo · No real charges")}
           </div>
+          {pagesMode && page === 0 && (
+            <div className="tourbar">
+              <span>
+                <b>Faro · Mario Fuentes</b>{" "}
+                {t(
+                  "Probá importar 500 productos o crear un pedido. Los cambios quedan en esta pestaña.",
+                  "Try importing 500 products or placing an order. Changes stay in this tab.",
+                )}
+              </span>
+              <div>
+                <button onClick={() => go(3)}>
+                  {t("Probar tienda", "Try store")} <ArrowRight size={15} />
+                </button>
+                <a href="./tour.html">{t("Recorrido", "Tour")}</a>
+                <a
+                  href="https://github.com/TheKhadaJhin/faro-ecommerce-platform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          )}
           <h2 ref={nav} tabIndex={-1} className="sr-only">
             {pages[page]}
           </h2>
@@ -480,7 +505,25 @@ function App() {
               {page === 1 && (
                 <div className="actions mb-4">
                   {["xlsx", "csv"].map((fmt) => (
-                    <a className="btn" key={fmt} href={"/api/export/" + fmt}>
+                    <a
+                      className="btn"
+                      key={fmt}
+                      href={pagesMode ? "#download" : "/api/export/" + fmt}
+                      onClick={
+                        pagesMode
+                          ? async (e) => {
+                              e.preventDefault();
+                              try {
+                                await (
+                                  await import("./pagesSheets")
+                                ).download(fmt, data.products);
+                              } catch (e) {
+                                tell(e);
+                              }
+                            }
+                          : undefined
+                      }
+                    >
                       <Download />
                       {fmt.toUpperCase()}
                     </a>
@@ -665,10 +708,15 @@ function App() {
               }}
             >
               <p className="hint">
-                {t(
-                  "Sesión privada de 24 h. Al cambiar de perfil se vacía el carrito.",
-                  "Private 24-hour session. Switching profiles clears the cart.",
-                )}
+                {pagesMode
+                  ? t(
+                      "Roles simulados en esta pestaña. Al cambiar de rol se vacía el carrito.",
+                      "Simulated roles in this tab. Switching roles clears your cart.",
+                    )
+                  : t(
+                      "Sesión privada de 24 h. Al cambiar de perfil se vacía el carrito.",
+                      "Private 24-hour session. Switching profiles clears the cart.",
+                    )}
               </p>
               <label>
                 {t("Perfil", "Role")}
@@ -864,7 +912,9 @@ function App() {
                     <select
                       id={k}
                       value={opts[k]}
-                      onChange={(e) => setOpts({ ...opts, [k]: e.target.value })}
+                      onChange={(e) =>
+                        setOpts({ ...opts, [k]: e.target.value })
+                      }
                     >
                       {[
                         ["pickup", "shipping"],

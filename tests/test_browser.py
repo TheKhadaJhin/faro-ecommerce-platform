@@ -6,8 +6,8 @@ from playwright.sync_api import sync_playwright, expect
 import pytest
 
 
-@pytest.fixture(scope="module")
-def browser(tmp_path_factory):
+@pytest.fixture(scope="module", params=["api", "pages"])
+def browser(tmp_path_factory, request):
     root = Path(__file__).resolve().parents[1]
     assert (root / "web/dist/index.html").exists(), "Run npm run build in web/ first"
     with socket.socket() as sock:
@@ -20,15 +20,32 @@ def browser(tmp_path_factory):
         FARO_HTTPS="0",
     )
     base = "http://127.0.0.1:" + str(port)
+    pages = request.param == "pages"
+    command = (
+        [
+            sys.executable,
+            "-m",
+            "http.server",
+            str(port),
+            "--bind",
+            "127.0.0.1",
+            "--directory",
+            "docs",
+        ]
+        if pages
+        else [sys.executable, "-m", "uvicorn", "api.main:app", "--port", str(port)]
+    )
     server = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "api.main:app", "--port", str(port)],
+        command,
         env=env,
         cwd=root,
     )
     try:
         for _ in range(100):
             try:
-                urllib.request.urlopen(base + "/health", timeout=1).close()
+                urllib.request.urlopen(
+                    base + ("/" if pages else "/health"), timeout=1
+                ).close()
                 break
             except OSError:
                 time.sleep(0.1)
