@@ -138,7 +138,7 @@ Build the UI first. API tests create temporary SQLite data unless TEST_DATABASE_
 | Edit filtered catalog, switch role and language | Search persists on save, protected actions disappear |
 | Inspect all five pages at 320, 390, 768, 1100 and 1440 px | No horizontal page overflow |
 
-Local run for this release recorded 28 API tests passing on each database and 4 Chromium scenarios passing. The API suite covered 410 of 414 Python statements (99% rounded). This metric excludes frontend code. GitHub Actions execution, Firefox, Safari and public deployment remain unverified.
+Local run for this release recorded 28 API tests passing on each database and 4 Chromium scenarios passing. The API suite covered 410 of 414 Python statements (99% rounded). This metric excludes frontend code. GitHub Actions passed on the initial release. The [visual tour](https://thekhadajhin.github.io/faro-ecommerce-platform/) is hosted on GitHub Pages. The full application runs locally. Firefox and Safari remain unverified.
 
 ## Hosting
 

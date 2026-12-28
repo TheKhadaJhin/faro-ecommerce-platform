@@ -1,6 +1,6 @@
 # Faro · Operaciones de comercio electrónico
 
-**Mario Fuentes** · [English](../README.md) · [Recorrido visual](index.html) · [Arquitectura y pruebas](ENGINEERING.md)
+**Mario Fuentes** · [English](../README.md) · [Recorrido visual](https://thekhadajhin.github.io/faro-ecommerce-platform/) · [Arquitectura y pruebas](ENGINEERING.md)
 
 Una persona compra dos auriculares. Antes de que pague, el equipo de catálogo cambia la lista de precios. ¿Cuánto se debería cobrar? Faro guarda el precio acordado al crear el pedido, reserva las unidades y registra el ingreso el día en que se confirma el pago.
 

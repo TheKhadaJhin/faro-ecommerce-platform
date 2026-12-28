@@ -1,12 +1,12 @@
 # Faro · Retail operations
 
-**Mario Fuentes** · [Español](docs/ES.md) · [Visual tour](docs/index.html) · [Architecture & tests](docs/ENGINEERING.md) · [GitHub](https://github.com/TheKhadaJhin)
+**Mario Fuentes** · [Español](docs/ES.md) · [Visual tour](https://thekhadajhin.github.io/faro-ecommerce-platform/) · [Architecture & tests](docs/ENGINEERING.md) · [GitHub](https://github.com/TheKhadaJhin)
 
 What happens when a spreadsheet changes a product price after a customer has placed an order? Faro keeps the original price on the order, validates all rows before applying a batch and shows which products changed. Try it with a [500-row workbook](examples/faro-500.xlsx) or a [duplicate SKU](examples/duplicate.csv).
 
 ![Faro sales overview with fictional revenue in ARS, daily collections and category breakdown](docs/overview.png)
 
-## Run the demo
+## Run the app locally
 
 From the project root, with Docker Compose v2, run the following command.
 
@@ -14,7 +14,7 @@ From the project root, with Docker Compose v2, run the following command.
 docker compose up --build
 ```
 
-Visit [Faro](http://127.0.0.1:8000) and switch to **EN** in the top bar. [Swagger](http://127.0.0.1:8000/docs) describes the API. The first build downloads dependencies. Stop with `docker compose down`. The local PostgreSQL volume persists. See [alternative setup](docs/ENGINEERING.md) for Python and SQLite.
+Once the server starts, visit [Faro on your computer](http://127.0.0.1:8000) and switch to **EN** in the top bar. [Swagger](http://127.0.0.1:8000/docs) describes the API. The first build downloads dependencies. Stop with `docker compose down`. The local PostgreSQL volume persists. See [alternative setup](docs/ENGINEERING.md) for Python and SQLite.
 
 ## Two minutes with the product
 
